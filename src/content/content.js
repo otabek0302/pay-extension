@@ -15,8 +15,8 @@ const QR = {
   ESM_LIB_PATH: 'vendor/qrcode.esm.js',
   LOAD_TIMEOUT: 10000,
   MIN_SIZE: 140,
-  DEFAULT_SIZE: 200,
-  MAX_SIZE: 240,
+  DEFAULT_SIZE: 240,
+  MAX_SIZE: 300,
   ERROR_CORRECTION_LEVEL: 'M'
 };
 
@@ -29,7 +29,7 @@ const PAYLOAD = {
 };
 
 const PRINT = {
-  BUTTON_REGEX: /a4|термо|терм|thermal|печать|print/
+  BUTTON_REGEX: /a4|термо|терм|thermal|печать|print/i
 };
 
 // ===== UTILITIES =====
@@ -121,6 +121,7 @@ class PayVerifyExtension {
     this.qrPreparedThisDoc = false;
     this.prepPromise = null;
     this.lastInvoiceId = null;
+    this.lastPatientHash = null;
 
     this.injectPageHook();
     this.listenApiData();
@@ -176,22 +177,23 @@ class PayVerifyExtension {
   }
 
   kickoffPrepSoon() {
-    if (!this.prepPromise) {
-      this.prepPromise = (async () => {
-        try {
-          await this.ensureQRPrepared();
-        } finally {
-          // Keep promise for reuse
-        }
-      })();
-    }
+    // Always create fresh promise for each print action
+    this.prepPromise = (async () => {
+      try {
+        await this.ensureQRPrepared(true); // Force fresh QR generation
+      } finally {
+        // Keep promise for reuse
+      }
+    })();
     return this.prepPromise;
   }
 
   async ensureQRPrepared(forceFresh = false) {
     const currentInvoiceId = this.extractInvoiceId();
+    const currentPayload = this.buildPayload();
+    const currentPatientHash = currentPayload ? Utils.simpleHash(JSON.stringify(currentPayload)) : null;
 
-    if (forceFresh || (this.lastInvoiceId && this.lastInvoiceId !== currentInvoiceId)) {
+    if (forceFresh || (this.lastInvoiceId && this.lastInvoiceId !== currentInvoiceId) || (this.lastPatientHash && this.lastPatientHash !== currentPatientHash)) {
       this.qrPreparedThisDoc = false;
     }
 
@@ -212,7 +214,9 @@ class PayVerifyExtension {
     }
 
     const invoiceId = currentInvoiceId || Utils.simpleHash(JSON.stringify(payload));
+    const patientHash = Utils.simpleHash(JSON.stringify(payload));
     this.lastInvoiceId = invoiceId;
+    this.lastPatientHash = patientHash;
 
     let result;
     try {
@@ -374,7 +378,8 @@ class PayVerifyExtension {
     const code = String(codeText || '').trim();
 
     for (const el of targets) {
-      const size = Math.max(QR.MIN_SIZE, Math.min(el.getBoundingClientRect().width || QR.DEFAULT_SIZE, QR.MAX_SIZE));
+      // Use fixed smaller size for both A4 and Thermal printers
+      const size = QR.DEFAULT_SIZE;
       const holder = document.createElement('div');
       holder.style.display = 'inline-block';
       holder.style.width = holder.style.height = size + 'px';

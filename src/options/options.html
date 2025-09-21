@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayVerify Extension Settings</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #45a049;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .security-note {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        .test-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PayVerify Extension</h1>
+        <p class="subtitle">Configure API settings for medical access management</p>
+        
+        <form id="settingsForm">
+            <div class="form-group">
+                <label for="apiToken">API Token</label>
+                <input type="text" id="apiToken" placeholder="Enter your Pay-Verify API token">
+                <div class="help-text">Your secure API token for Pay-Verify system access</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="apiUrl">API Base URL</label>
+                <input type="url" id="apiUrl" placeholder="https://192.168.31.135">
+                <div class="help-text">Base URL for Pay-Verify API (default: https://192.168.31.135)</div>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="btn-primary">Save Settings</button>
+                <button type="button" id="testConnection" class="btn-secondary">Test Connection</button>
+                <button type="button" id="resetSettings" class="btn-secondary">Reset to Defaults</button>
+            </div>
+            
+            <div id="status"></div>
+        </form>
+        
+        <div class="security-note">
+            <strong>Security Note:</strong> Your API token is stored locally in Chrome's secure storage. 
+            It's never transmitted to external servers except for Pay-Verify API calls.
+        </div>
+        
+        <div class="test-section">
+            <h3>Connection Test</h3>
+            <p>Test your API connection and token validity:</p>
+            <button type="button" id="runTest" class="btn-secondary">Run Test</button>
+            <div id="testResults"></div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-// page_hook.js - Injected into page context for network interception
 
 (function () {
   if (window.__pvHookInstalled) return;

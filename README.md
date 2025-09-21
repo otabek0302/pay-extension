@@ -1,70 +1,191 @@
-# Pay-Verify Chrome Extension
+# PayVerify Chrome Extension
 
-A Chrome extension for medical access management that automatically creates appointments in Pay-Verify when printing patient records.
+A Chrome extension that automatically integrates with DMED medical systems to create Pay-Verify appointments and replace QR codes when printing patient records.
 
-## Features
+## 🚀 Features
 
-- **Automatic Appointment Creation**: Creates appointments in Pay-Verify system when printing patient records
-- **Patient Data Extraction**: Automatically extracts patient information from DMED API calls
-- **Print Event Detection**: Detects print events (Ctrl+P, print buttons) on patient records
-- **QR Code Replacement**: Replaces DMED QR codes with Pay-Verify QR codes in print preview
-- **Fresh Appointments**: Creates a new appointment for every print (no caching)
-- **Visual Indicator**: Green "ON" badge on toolbar icon when active
+- **Automatic Integration**: Works seamlessly with DMED medical systems
+- **Patient Data Extraction**: Automatically extracts patient information from web pages
+- **Pay-Verify API Integration**: Creates appointments in Pay-Verify system
+- **QR Code Replacement**: Replaces DMED QR codes with Pay-Verify QR codes
+- **Print Event Detection**: Automatically triggers on print actions
+- **Secure Configuration**: Stores API credentials securely in Chrome storage
+- **Error Handling**: Robust error handling with fallback mechanisms
 
-## Installation
+## 📋 Prerequisites
 
-1. Open Chrome and go to `chrome://extensions/`
-2. Enable "Developer mode" in the top right
-3. Click "Load unpacked" and select this directory
-4. The extension will appear in your toolbar
+- Chrome browser (version 88+)
+- Pay-Verify API server running
+- Valid Pay-Verify API token
+- Access to DMED medical system
 
-## Usage
+## 🔧 Installation
 
-1. **Install Extension**: Load the extension in Chrome (see Installation section)
-2. **Navigate to DMED**: Go to `https://mis.dmed.uz/` and open a patient record
-3. **Print Patient Record**: Click the print button or press Ctrl+P
-4. **Automatic Appointment**: The extension will automatically:
-   - Extract patient data (name, medical card number)
-   - Create a fresh appointment in Pay-Verify system
-   - Generate a unique QR code for the appointment
-   - Replace DMED's QR code with the Pay-Verify QR code
-   - Show the QR code value for verification
+### Option 1: Load Unpacked Extension (Development)
 
-## Files Structure
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd chrome-extension
+   ```
 
-- `manifest.json` - MV3 extension configuration
-- `background.js` - Service worker for API communication with Pay-Verify
-- `content.js` - Content script that detects print events, extracts patient data, and replaces QR codes
-- `page_hook.js` - Injects into page context to intercept API calls
-- `lib/qrcodejs.global.min.js` - QR code generation library (davidshimjs/qrcodejs)
-- `lib/qrcode.esm.js` - QR code generation library (npm qrcode ESM build)
-- `icons/` - Extension icons (placeholder)
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Technical Details
+3. **Build the extension**:
+   ```bash
+   npm run build
+   ```
 
-- **API Integration**: Communicates with Pay-Verify API at `https://192.168.31.135/medical_access/api/create-appointment/` (with HTTP fallback)
-- **Patient Data Extraction**: Monitors DMED API calls to extract patient information
-- **Print Event Detection**: Listens for print button clicks and `window.print()` calls
-- **QR Code Generation**: Uses dual QR libraries (davidshimjs/qrcodejs and npm qrcode) for maximum compatibility
-- **QR Code Replacement**: Replaces DMED QR codes with Pay-Verify QR codes in print preview
-- **Fresh Appointments**: Creates a new appointment for every print (no caching)
-- **Message Passing**: Uses Chrome's message passing API between content and background scripts
-- **Error Handling**: Comprehensive logging and error handling for debugging
+4. **Load in Chrome**:
+   - Open Chrome and go to `chrome://extensions/`
+   - Enable "Developer mode"
+   - Click "Load unpacked"
+   - Select the `dist` folder
 
-## Development
+### Option 2: Package Extension (Production)
 
-The extension is built with Chrome Manifest V3 and includes:
-- Modern ES6+ JavaScript
-- Comprehensive error handling and logging
-- Clean separation of concerns between components
-- No external dependencies
+1. **Build and package**:
+   ```bash
+   npm run package
+   ```
 
-## Notes
+2. **Install from zip**:
+   - The zip file will be created in the `package` folder
+   - Extract and load as unpacked extension
 
-- The extension automatically activates when visiting DMED (`https://mis.dmed.uz/`)
-- Appointments are created only when printing patient records
-- Every print creates a fresh appointment with a unique QR code
-- QR codes encode exactly the server's `qr_code` value (e.g., `TFZOVIO96CAJ`)
-- Visual QR code labels show the exact encoded value for verification
-- All API communication is logged to the browser console for debugging
-- The extension respects Chrome's security model and permissions
+## ⚙️ Configuration
+
+1. **Open Extension Options**:
+   - Right-click the extension icon
+   - Select "Options"
+
+2. **Configure API Settings**:
+   - **API Token**: Enter your Pay-Verify API token
+   - **API Base URL**: Enter your Pay-Verify server URL (e.g., `https://192.168.31.135`)
+
+3. **Test Connection**:
+   - Click "Test Connection" to verify settings
+   - Should show "Connection successful!"
+
+## 📖 Usage
+
+1. **Navigate to DMED System**:
+   - Go to any DMED medical system page (e.g., `https://mis.dmed.uz/appointments/active`)
+
+2. **Print Patient Records**:
+   - Click any print button
+   - Press Ctrl+P (or Cmd+P on Mac)
+   - Use any print functionality
+
+3. **Automatic Processing**:
+   - Extension detects print event
+   - Extracts patient data automatically
+   - Creates Pay-Verify appointment
+   - Replaces QR code with Pay-Verify QR code
+
+## 🏗️ Project Structure
+
+```
+chrome-extention/
+├── public/                 # Static files and manifest
+│   ├── manifest.json      # Extension manifest
+│   └── assets/           # Icons and static assets
+├── src/                  # Source code
+│   ├── background/       # Service worker
+│   ├── content/         # Content scripts
+│   ├── options/         # Options page
+│   └── vendor/          # Third-party libraries
+├── dist/                # Built extension (for loading)
+├── package/             # Packaged extension (for distribution)
+├── scripts/             # Build and utility scripts
+└── docs/               # Documentation
+```
+
+## 🛠️ Development
+
+### Available Scripts
+
+- `npm run build` - Build the extension
+- `npm run package` - Build and package for distribution
+- `npm run icons` - Generate extension icons
+- `npm run lint` - Run ESLint
+- `npm run format` - Format code with Prettier
+- `npm run clean` - Clean build directories
+
+### Building
+
+```bash
+# Install dependencies
+npm install
+
+# Build extension
+npm run build
+
+# Package for distribution
+npm run package
+```
+
+## 🔒 Security
+
+- API tokens are stored securely in Chrome's sync storage
+- No sensitive data is transmitted to external servers except Pay-Verify API
+- Extension only works on authorized DMED domains
+- All network requests use HTTPS
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Extension not loading**:
+   - Check Chrome version (requires 88+)
+   - Ensure "Developer mode" is enabled
+   - Verify `dist` folder contains all files
+
+2. **API connection fails**:
+   - Verify API URL and token in options
+   - Check network connectivity to Pay-Verify server
+   - Test connection using "Test Connection" button
+
+3. **QR codes not replacing**:
+   - Check browser console for errors
+   - Verify patient data is being extracted
+   - Ensure Pay-Verify API is responding correctly
+
+4. **Print detection not working**:
+   - Check if extension is active on the page
+   - Verify page is on authorized DMED domain
+   - Check browser console for error messages
+
+### Debug Mode
+
+Enable debug logging by opening Chrome DevTools and checking the console for detailed error messages.
+
+## 📄 License
+
+This project is licensed under the ISC License.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📞 Support
+
+For support and questions:
+- Check the [documentation](docs/)
+- Review [troubleshooting guide](docs/troubleshooting.md)
+- Open an issue on GitHub
+
+## 🔄 Version History
+
+- **v1.0.0** - Initial release
+  - Basic DMED integration
+  - Pay-Verify API integration
+  - QR code replacement
+  - Print event detection

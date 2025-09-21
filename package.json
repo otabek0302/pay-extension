@@ -1,5 +1,5 @@
 {
-  "name": "chrome-extention",
+  "name": "chrome-extension",
   "version": "1.0.0",
   "description": "A Chrome extension for medical access management that automatically creates appointments in Pay-Verify when printing patient records.",
   "main": "background.js",
@@ -7,6 +7,12 @@
     "lib": "lib"
   },
   "scripts": {
+    "icons": "node scripts/generate-icons.js",
+    "build": "npm run icons && node scripts/build.js",
+    "package": "npm run build && node scripts/zip.js",
+    "lint": "eslint src/ scripts/ --ext .js",
+    "format": "prettier --write src/ scripts/",
+    "clean": "rm -rf dist/",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

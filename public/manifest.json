@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "PayVerify for DMED",
+  "version": "1.0.0",
+  "description": "Medical access with QR verification",
+  "homepage_url": "https://github.com/your-org/payverify-extension",
+  "icons": {
+    "16": "assets/icons/icon16.svg",
+    "32": "assets/icons/icon32.svg",
+    "48": "assets/icons/icon48.svg",
+    "128": "assets/icons/icon128.svg"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "PayVerify for DMED",
+    "default_icon": {
+      "16": "assets/icons/icon16.svg",
+      "32": "assets/icons/icon32.svg",
+      "48": "assets/icons/icon48.svg",
+      "128": "assets/icons/icon128.svg"
+    }
+  },
+  "options_page": "options/options.html",
+  "host_permissions": [
+    "*://*.dmed.uz/*",
+    "*://mis.dmed.uz/*",
+    "https://192.168.31.135/*"
+  ],
+  "content_scripts": [{
+    "matches": ["*://*.dmed.uz/*", "*://mis.dmed.uz/*"],
+    "js": ["content/content.js"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": [
+      "content/page_hook.js",
+      "vendor/qrcodejs.global.min.js",
+      "vendor/qrcode.esm.js"
+    ],
+    "matches": ["*://*.dmed.uz/*"]
+  }]
+}
